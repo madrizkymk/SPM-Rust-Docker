@@ -41,16 +41,11 @@ Buat jaringan proxy sekali jika belum tersedia:
 docker network create proxy-net
 ```
 
-Buat `.env` di root proyek untuk nilai deployment berikut (ganti semua contoh
-dengan nilai sebenarnya; gunakan rahasia acak yang kuat):
+Buat `.env` dari contoh di root proyek, lalu ganti semua nilai contoh sebelum
+deployment. Gunakan rahasia acak yang kuat:
 
-```dotenv
-HOST=https://domain-anda.example
-JWT_SECRET=ganti-dengan-rahasia-acak-yang-kuat
-SESSION_SECRET=ganti-dengan-rahasia-acak-yang-kuat
-MAILER_HOST=smtp.domain-anda.example
-MAILER_USER=akun-smtp
-MAILER_PASSWORD=password-smtp
+```powershell
+Copy-Item .env.example .env
 ```
 
 Compose membaca `.env` untuk mengisi variabel konfigurasi, sementara

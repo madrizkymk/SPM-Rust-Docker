@@ -11,6 +11,15 @@ services:
     networks:
       - internal-net
 
+  adminer:
+    image: adminer:latest
+    restart: unless-stopped
+    depends_on:
+      - db
+    networks:
+      - internal-net
+      - proxy-net
+
   web:
     build: .
     restart: unless-stopped
