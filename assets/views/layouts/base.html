@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Sistem Pengaduan Masyarakat{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="min-h-screen bg-slate-50 text-slate-800">
+    <header class="border-b bg-white">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-5">
+        <a href="/" class="text-xl font-bold text-indigo-800">Sistem Pengaduan Masyarakat</a>
+        <nav class="flex flex-wrap items-center gap-4 text-sm font-medium">
+          <a href="/pengaduan" class="hover:text-indigo-700">Buat Pengaduan</a>
+          <a href="/cek-status" class="hover:text-indigo-700">Cek Status</a>
+          {% if navigation == "admin" %}
+            <a href="/admin/dashboard" class="hover:text-indigo-700">Dashboard</a>
+            <a href="/admin/pengaduan" class="hover:text-indigo-700">Pengaduan</a>
+            <a href="/admin/laporan" class="hover:text-indigo-700">Laporan</a>
+            <form method="post" action="/logout">
+              {{ csrf_field() }}
+              <button class="hover:text-indigo-700">Keluar</button>
+            </form>
+          {% elif navigation == "bidang" %}
+            <a href="/bidang/dashboard" class="hover:text-indigo-700">Dashboard</a>
+            <a href="/bidang/pengaduan" class="hover:text-indigo-700">Pengaduan Saya</a>
+            <form method="post" action="/logout">
+              {{ csrf_field() }}
+              <button class="hover:text-indigo-700">Keluar</button>
+            </form>
+          {% elif navigation == "ketua" %}
+            <a href="/ketua/dashboard" class="hover:text-indigo-700">Dashboard</a>
+            <a href="/ketua/pengaduan" class="hover:text-indigo-700">Semua Pengaduan</a>
+            <a href="/ketua/laporan" class="hover:text-indigo-700">Laporan</a>
+            <form method="post" action="/logout">
+              {{ csrf_field() }}
+              <button class="hover:text-indigo-700">Keluar</button>
+            </form>
+          {% else %}
+            <a href="/login" class="hover:text-indigo-700">Login Petugas</a>
+          {% endif %}
+        </nav>
+      </div>
+    </header>
+    <main class="mx-auto max-w-7xl px-5 py-10">
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>

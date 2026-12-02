@@ -1,0 +1,53 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Sistem Pengaduan Masyarakat{% endblock %}
+
+{% block content %}
+  <section class="grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+    <div>
+      <p class="text-sm font-semibold uppercase tracking-[0.25em] text-indigo-700">Pelayanan Masyarakat</p>
+      <h1 class="mt-4 text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl">
+        Sampaikan pengaduan dan pantau tindak lanjutnya.
+      </h1>
+      <p class="mt-5 max-w-2xl text-lg leading-8 text-slate-600">
+        Laporkan masalah di lingkungan Anda melalui formulir sederhana. Simpan nomor pengaduan untuk melihat perkembangan prosesnya.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/pengaduan" class="rounded-lg bg-indigo-700 px-5 py-3 font-semibold text-white hover:bg-indigo-800">Buat Pengaduan</a>
+        <a href="/cek-status" class="rounded-lg border border-slate-300 bg-white px-5 py-3 font-semibold hover:bg-slate-100">Cek Status</a>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 gap-4">
+      <div class="rounded-2xl bg-white p-6 shadow-sm">
+        <p class="text-sm text-slate-500">Total pengaduan</p>
+        <p class="mt-2 text-3xl font-bold">{{ total_pengaduan }}</p>
+      </div>
+      <div class="rounded-2xl bg-white p-6 shadow-sm">
+        <p class="text-sm text-slate-500">Selesai</p>
+        <p class="mt-2 text-3xl font-bold text-emerald-700">{{ total_selesai }}</p>
+      </div>
+      <div class="rounded-2xl bg-white p-6 shadow-sm">
+        <p class="text-sm text-slate-500">Sedang diproses</p>
+        <p class="mt-2 text-3xl font-bold text-indigo-700">{{ total_diproses }}</p>
+      </div>
+      <div class="rounded-2xl bg-white p-6 shadow-sm">
+        <p class="text-sm text-slate-500">Ditolak</p>
+        <p class="mt-2 text-3xl font-bold text-rose-700">{{ total_ditolak }}</p>
+      </div>
+    </div>
+  </section>
+  <section class="mt-14 grid gap-5 md:grid-cols-3">
+    <article class="rounded-2xl bg-white p-6 shadow-sm">
+      <h2 class="font-bold">1. Kirim laporan</h2>
+      <p class="mt-2 text-slate-600">Ceritakan masalah dan isi kontak pelapor agar tim dapat menindaklanjuti.</p>
+    </article>
+    <article class="rounded-2xl bg-white p-6 shadow-sm">
+      <h2 class="font-bold">2. Verifikasi dan proses</h2>
+      <p class="mt-2 text-slate-600">Admin memeriksa laporan dan meneruskannya ke bidang yang bertanggung jawab.</p>
+    </article>
+    <article class="rounded-2xl bg-white p-6 shadow-sm">
+      <h2 class="font-bold">3. Pantau status</h2>
+      <p class="mt-2 text-slate-600">Gunakan nomor pengaduan untuk melihat status dan catatan tindak lanjut terbaru.</p>
+    </article>
+  </section>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <p class="text-sm font-semibold uppercase tracking-widest text-indigo-700">{{ role }}</p>
+      <h1 class="mt-1 text-3xl font-bold">{{ title }}</h1>
+    </div>
+    <a href="/{{ navigation }}/pengaduan" class="rounded-lg border border-slate-300 bg-white px-4 py-2 font-semibold">Lihat Pengaduan</a>
+  </div>
+
+  <section class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+    <div class="rounded-xl bg-white p-5 shadow-sm">
+      <p class="text-sm text-slate-500">Total</p>
+      <p class="mt-2 text-3xl font-bold">{{ total }}</p>
+    </div>
+    {% for item in stats %}
+      <div class="rounded-xl bg-white p-5 shadow-sm">
+        <p class="text-sm capitalize text-slate-500">{{ item.status }}</p>
+        <p class="mt-2 text-3xl font-bold">{{ item.total }}</p>
+      </div>
+    {% endfor %}
+  </section>
+
+  {% if field_stats %}
+    <section class="mt-8 rounded-2xl bg-white p-6 shadow-sm">
+      <h2 class="text-lg font-bold">Pengaduan per bidang</h2>
+      <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {% for field in field_stats %}
+          <div class="flex justify-between rounded-lg bg-slate-50 p-4">
+            <span>{{ field.name }}</span><strong>{{ field.total }}</strong>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  <section class="mt-8 rounded-2xl bg-white p-6 shadow-sm">
+    <div class="flex items-center justify-between gap-4">
+      <h2 class="text-lg font-bold">Pengaduan terbaru</h2>
+      <a href="/{{ navigation }}/pengaduan" class="text-sm font-semibold text-indigo-700">Lihat semua</a>
+    </div>
+    {% if complaints | length > 0 %}
+      <div class="mt-4 overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="border-b text-slate-500">
+            <tr><th class="py-3 pr-4">Nomor</th><th class="py-3 pr-4">Judul</th><th class="py-3 pr-4">Pelapor</th><th class="py-3 pr-4">Status</th></tr>
+          </thead>
+          <tbody>
+            {% for complaint in complaints %}
+              <tr class="border-b last:border-0">
+                <td class="py-3 pr-4 font-mono">{{ complaint.no_pengaduan }}</td>
+                <td class="py-3 pr-4"><a class="font-semibold text-indigo-700" href="/{{ navigation }}/pengaduan/{{ complaint.id }}">{{ complaint.judul }}</a></td>
+                <td class="py-3 pr-4">{{ complaint.pelapor_nama }}</td>
+                <td class="py-3 pr-4 capitalize">{{ complaint.status }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="mt-4 text-slate-500">Belum ada pengaduan.</p>
+    {% endif %}
+  </section>
+{% endblock %}

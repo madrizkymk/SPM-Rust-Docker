@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Produk - Rust Loco</title>
+    <script src="https://tailwindcss.com"></script>
+  </head>
+  <body class="bg-slate-100 min-h-screen p-8">
+    <div class="max-w-4xl mx-auto">
+      <h1 class="text-3xl font-bold text-slate-800 mb-6">
+        Dashboard Manajemen Produk
+      </h1>
+
+      <!-- Form Tambah Produk -->
+      <div class="bg-white p-6 rounded-xl shadow-sm mb-6">
+        <h2 class="text-lg font-semibold mb-4 text-slate-700">
+          Tambah Produk Baru
+        </h2>
+        <form id="formProduk" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <input
+            type="text"
+            id="nama"
+            placeholder="Nama Produk"
+            required
+            class="border p-2 rounded-lg"
+          />
+          <input
+            type="number"
+            id="harga"
+            placeholder="Harga (Rp)"
+            required
+            class="border p-2 rounded-lg"
+          />
+          <input
+            type="number"
+            id="stok"
+            placeholder="Stok"
+            required
+            class="border p-2 rounded-lg"
+          />
+          <button
+            type="submit"
+            class="bg-blue-600 text-white font-semibold px-4 py-2 rounded-lg hover:bg-blue-700"
+          >
+            Simpan
+          </button>
+        </form>
+      </div>
+
+      <!-- Tabel Daftar Produk -->
+      <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-slate-800 text-white">
+            <tr>
+              <th class="p-4">ID</th>
+              <th class="p-4">Nama Produk</th>
+              <th class="p-4">Harga</th>
+              <th class="p-4">Stok</th>
+              <th class="p-4 text-center">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tabelProduk" class="divide-y divide-slate-200"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <script>
+      const API_URL = "/api/produks";
+
+      async function loadProduk() {
+        const res = await fetch(API_URL);
+        const data = await res.json();
+        const tbody = document.getElementById("tabelProduk");
+        tbody.innerHTML = data
+          .map(
+            (p) => `
+                <tr class="hover:bg-slate-50">
+                    <td class="p-4">${p.id}</td>
+                    <td class="p-4 font-medium">${p.nama}</td>
+                    <td class="p-4">Rp ${p.harga.toLocaleString("id-ID")}</td>
+                    <td class="p-4">${p.stok}</td>
+                    <td class="p-4 text-center">
+                        <button onclick="hapusProduk(${p.id})" class="bg-red-500 text-white px-3 py-1 rounded text-sm hover:bg-red-600">
+                            Hapus
+                        </button>
+                    </td>
+                </tr>
+            `,
+          )
+          .join("");
+      }
+
+      document
+        .getElementById("formProduk")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const payload = {
+            nama: document.getElementById("nama").value,
+            harga: parseInt(document.getElementById("harga").value),
+            stok: parseInt(document.getElementById("stok").value),
+          };
+          await fetch(API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          e.target.reset();
+          loadProduk();
+        });
+
+      async function hapusProduk(id) {
+        await fetch(`${API_URL}/${id}`, { method: "DELETE" });
+        loadProduk();
+      }
+
+      loadProduk();
+    </script>
+  </body>
+</html>

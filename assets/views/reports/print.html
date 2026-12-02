@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laporan Pengaduan</title>
+    <style>
+      body { color: #172033; font: 14px Arial, sans-serif; margin: 32px; }
+      h1 { margin-bottom: 4px; }
+      .muted { color: #64748b; }
+      table { border-collapse: collapse; margin-top: 20px; width: 100%; }
+      th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; vertical-align: top; }
+      th { background: #f1f5f9; }
+      button { margin: 12px 0; padding: 8px 14px; }
+      @media print { button { display: none; } body { margin: 0; } }
+    </style>
+  </head>
+  <body>
+    <button onclick="window.print()">Cetak / Simpan sebagai PDF</button>
+    <h1>Laporan Pengaduan Masyarakat</h1>
+    <p class="muted">Jumlah laporan: {{ total }}</p>
+    <table>
+      <thead><tr><th>Nomor</th><th>Tanggal</th><th>Judul</th><th>Pelapor</th><th>Kategori</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for complaint in complaints %}
+          <tr><td>{{ complaint.no_pengaduan }}</td><td>{{ complaint.created_at }}</td><td>{{ complaint.judul }}</td><td>{{ complaint.pelapor_nama }}</td><td>{{ complaint.kategori }}</td><td>{{ complaint.status }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </body>
+</html>

@@ -1,0 +1,55 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Cek Status Pengaduan{% endblock %}
+
+{% block content %}
+  <section class="mx-auto max-w-3xl">
+    <div class="rounded-2xl bg-white p-7 shadow-sm">
+      <h1 class="text-2xl font-bold">Cek status pengaduan</h1>
+      <form method="post" action="/cek-status" class="mt-5 flex flex-col gap-3 sm:flex-row">
+        {{ csrf_field() }}
+        <input name="nomor_pengaduan" required value="{{ number | default(value='') }}" placeholder="Contoh: PGN-20261202-0001" class="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2" />
+        <button class="rounded-lg bg-indigo-700 px-5 py-2 font-semibold text-white">Cari</button>
+      </form>
+      {% if not_found %}
+        <p class="mt-5 rounded-lg bg-amber-50 p-3 text-amber-900">Nomor pengaduan tidak ditemukan.</p>
+      {% endif %}
+    </div>
+
+    {% if complaint %}
+      <article class="mt-6 rounded-2xl bg-white p-7 shadow-sm">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <p class="font-mono text-sm text-slate-500">{{ complaint.no_pengaduan }}</p>
+            <h2 class="mt-1 text-xl font-bold">{{ complaint.judul }}</h2>
+          </div>
+          <span class="rounded-full bg-indigo-50 px-3 py-1 text-sm font-semibold text-indigo-800">{{ complaint.status }}</span>
+        </div>
+        <p class="mt-4 text-sm text-slate-500">{{ complaint.kategori }} · {{ complaint.created_at }}</p>
+        <p class="mt-4 whitespace-pre-line text-slate-700">{{ complaint.deskripsi }}</p>
+        {% if complaint.foto_url %}
+          <img src="{{ complaint.foto_url }}" alt="Foto pengaduan" class="mt-5 max-h-96 rounded-xl border border-slate-200" />
+        {% endif %}
+        {% if complaint.catatan_admin %}
+          <p class="mt-4 rounded-lg bg-rose-50 p-4 text-sm text-rose-800"><strong>Catatan admin:</strong> {{ complaint.catatan_admin }}</p>
+        {% endif %}
+        <h3 class="mt-8 font-bold">Riwayat tindak lanjut</h3>
+        {% if follow_ups | length > 0 %}
+          <ol class="mt-3 space-y-3">
+            {% for item in follow_ups %}
+              <li class="rounded-lg border border-slate-200 p-4">
+                <div class="flex flex-wrap justify-between gap-2 text-sm text-slate-500">
+                  <span>{{ item.status }}{% if item.user_name %} · {{ item.user_name }}{% endif %}</span>
+                  <time>{{ item.created_at }}</time>
+                </div>
+                <p class="mt-2">{{ item.catatan }}</p>
+              </li>
+            {% endfor %}
+          </ol>
+        {% else %}
+          <p class="mt-2 text-sm text-slate-600">Belum ada tindak lanjut.</p>
+        {% endif %}
+      </article>
+    {% endif %}
+  </section>
+{% endblock %}

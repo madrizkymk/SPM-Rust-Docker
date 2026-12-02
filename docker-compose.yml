@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password_prod_aman
+      POSTGRES_DB: belajar_rust
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    networks:
+      - internal-net
+
+  web:
+    build: .
+    restart: unless-stopped
+    depends_on: [db]
+    environment:
+      HOST: ${HOST:?Set HOST in the deployment .env file}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in the deployment .env file}
+      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET in the deployment .env file}
+      MAILER_HOST: ${MAILER_HOST:?Set MAILER_HOST in the deployment .env file}
+      MAILER_USER: ${MAILER_USER:?Set MAILER_USER in the deployment .env file}
+      MAILER_PASSWORD: ${MAILER_PASSWORD:?Set MAILER_PASSWORD in the deployment .env file}
+    networks:
+      - internal-net
+      - proxy-net
+
+volumes:
+  pg_data:
+
+networks:
+  internal-net:
+    internal: true
+  proxy-net:
+    external: true

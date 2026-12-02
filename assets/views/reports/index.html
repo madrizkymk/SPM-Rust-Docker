@@ -1,0 +1,55 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Laporan Pengaduan{% endblock %}
+
+{% block content %}
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <p class="text-sm font-semibold uppercase tracking-widest text-indigo-700">Rekapitulasi</p>
+      <h1 class="mt-1 text-3xl font-bold">Laporan Pengaduan</h1>
+    </div>
+    <a href="/{{ navigation }}/laporan/pdf?start_date={{ filters.start_date | default(value='') }}&end_date={{ filters.end_date | default(value='') }}&status={{ filters.status | default(value='') }}&kategori={{ filters.kategori | default(value='') }}" target="_blank" class="rounded-lg bg-indigo-700 px-4 py-2 font-semibold text-white">Cetak / Simpan PDF</a>
+  </div>
+  <form method="get" class="mt-6 grid gap-3 rounded-xl bg-white p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-5">
+    <label class="text-sm">Dari tanggal<input type="date" name="start_date" value="{{ filters.start_date | default(value='') }}" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" /></label>
+    <label class="text-sm">Sampai tanggal<input type="date" name="end_date" value="{{ filters.end_date | default(value='') }}" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" /></label>
+    <select name="status" class="self-end rounded-lg border border-slate-300 bg-white px-3 py-2">
+      <option value="">Semua status</option>
+      {% for item in statuses %}<option value="{{ item }}" {% if filters.status == item %}selected{% endif %}>{{ item }}</option>{% endfor %}
+    </select>
+    <select name="kategori" class="self-end rounded-lg border border-slate-300 bg-white px-3 py-2">
+      <option value="">Semua kategori</option>
+      {% for item in categories %}<option value="{{ item }}" {% if filters.kategori == item %}selected{% endif %}>{{ item }}</option>{% endfor %}
+    </select>
+    <button class="self-end rounded-lg bg-slate-800 px-5 py-2 font-semibold text-white">Terapkan</button>
+  </form>
+
+  <section class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
+    <div class="rounded-xl bg-white p-4 shadow-sm"><p class="text-sm text-slate-500">Total</p><p class="mt-1 text-2xl font-bold">{{ total }}</p></div>
+    {% for item in stats %}
+      <div class="rounded-xl bg-white p-4 shadow-sm"><p class="text-sm capitalize text-slate-500">{{ item.status }}</p><p class="mt-1 text-2xl font-bold">{{ item.total }}</p></div>
+    {% endfor %}
+  </section>
+
+  <section class="mt-5 overflow-x-auto rounded-2xl bg-white p-5 shadow-sm">
+    {% if complaints | length > 0 %}
+      <table class="w-full min-w-[760px] text-left text-sm">
+        <thead class="border-b text-slate-500"><tr><th class="py-3 pr-4">Nomor</th><th class="py-3 pr-4">Tanggal</th><th class="py-3 pr-4">Judul</th><th class="py-3 pr-4">Pelapor</th><th class="py-3 pr-4">Kategori</th><th class="py-3 pr-4">Status</th></tr></thead>
+        <tbody>
+          {% for complaint in complaints %}
+            <tr class="border-b last:border-0">
+              <td class="py-3 pr-4 font-mono">{{ complaint.no_pengaduan }}</td>
+              <td class="py-3 pr-4">{{ complaint.created_at }}</td>
+              <td class="py-3 pr-4">{{ complaint.judul }}</td>
+              <td class="py-3 pr-4">{{ complaint.pelapor_nama }}</td>
+              <td class="py-3 pr-4">{{ complaint.kategori }}</td>
+              <td class="py-3 pr-4 capitalize">{{ complaint.status }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="p-4 text-slate-500">Tidak ada data untuk filter tersebut.</p>
+    {% endif %}
+  </section>
+{% endblock %}
